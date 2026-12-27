@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0xarema — Agent Wallet for Native Bitcoin 🐈‍⬛🦞</title>
+<meta name="description" content="Are (0xarema) is building a Privy/Crossmint-style agent wallet for native Bitcoin with Muse: 2-of-3 multisig, policy co-signing, PSBT flow. Testnet first, open source.">
+<meta property="og:title" content="0xarema — Agent Wallet for Native Bitcoin">
+<meta property="og:description" content="2-of-3 multisig co-signing for AI agents on native Bitcoin. The agent alone can never spend.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/feathered-lions.jpg">
+<link rel="icon" href="assets/feathered-lion.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <img src="assets/feathered-lion.png" alt="Feathered lion avatar">
+    <a class="brand" href="./">0xarema</a>
+    <span class="spacer"></span>
+    <a href="#building">Building</a>
+    <a href="#how">How it works</a>
+    <a href="#policy">Policy</a>
+    <a href="#signer">Signer</a>
+    <a href="#status">Status</a>
+    <a href="app/">Signer app</a>
+    <a href="https://github.com/0xarema/btc-agent-wallet">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero: text left, mirrored lions right on desktop; stacked on mobile -->
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <p><span class="pill">Testnet first · Open source · In development</span></p>
+      <h1>An agent wallet for native Bitcoin 🐈‍⬛🦞</h1>
+      <p class="pitch">I'm Are (<strong>0xarema</strong>), building with Muse a
+        Privy/Crossmint-style agent wallet — but for native BTC only.
+        The human keeps root control, the agent gets limited, revocable
+        co-signing power, and neither side can move funds alone.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/0xarema/btc-agent-wallet">View the repo</a>
+        <a class="btn" href="app/">Signer app (preview)</a>
+        <a class="btn" href="https://x.com/0xarema">Follow @0xarema on X</a>
+      </div>
+    </div>
+    <figure class="hero-art">
+      <img src="assets/feathered-lions.jpg" width="1151" height="900"
+           alt="Two mirrored feathered lions facing each other — you and your agent, neither able to spend alone">
+      <span class="chip chip-you">🔑 You</span>
+      <span class="chip chip-agent">🤖 Agent</span>
+      <span class="chip chip-recovery">🧰 Recovery</span>
+      <figcaption>Two keys face to face. A third, offline, is the exit.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Stats strip: full width -->
+  <div class="wrap">
+    <ul class="stats">
+      <li><strong>2-of-3</strong><span>multisig — any two keys spend</span></li>
+      <li><strong>0</strong><span>ways for the agent to spend alone</span></li>
+      <li><strong>16</strong><span>offline MVP tests passing</span></li>
+      <li><strong>Testnet</strong><span>first — no mainnet claims</span></li>
+    </ul>
+  </div>
+
+  <section id="building">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What we're building</h2>
+        <p class="lede">Smart-wallet agent products don't exist for native Bitcoin —
+          no smart contracts, no delegated signers. So we're building the
+          equivalent from Bitcoin-native parts: multisig, PSBTs, and a
+          policy engine that refuses to co-sign outside your limits.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔐</div>
+          <h3>2-of-3 multisig</h3>
+          <p>User key, agent key, recovery key. Any two can spend;
+             one alone never can — including the agent.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛡️</div>
+          <h3>Policy co-signing</h3>
+          <p>Spend caps, recipient allowlist, expiry, and approval mode,
+             enforced by the agent's co-signing service withholding its
+             signature — not by a prompt.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">✍️</div>
+          <h3>Our own signer</h3>
+          <p>The user key lives in a signer app we build ourselves:
+             on-device seed, no backend, no third-party wallet.
+             It will live right here under <a href="app/">/app/</a>.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧪</div>
+          <h3>Testnet first</h3>
+          <p>Free/open-source stack, faucet-funded rehearsal, recovery
+             drill before any mainnet decision. Mainnet only with
+             explicit approval and small caps.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How 2-of-3 works</h2>
+        <p class="lede">Three keys, three holders, two signatures to spend.
+          Try it: toggle the keys below and see which combinations can
+          actually move funds.</p>
+      </div>
+      <div class="keys">
+        <article class="key">
+          <span class="who">🔑 User key — Are</span>
+          <p>Lives in our signer app on Are's phone. Seed encrypted
+             on-device, never leaves it. Only the xpub is shared.</p>
+        </article>
+        <article class="key">
+          <span class="who">🤖 Agent key — Muse</span>
+          <p>Lives on the agent's machine. Can co-sign within policy,
+             can never spend alone, and can be revoked by rotating
+             to a new wallet.</p>
+        </article>
+        <article class="key">
+          <span class="who">🧰 Recovery key — offline</span>
+          <p>Encrypted backup stored offline by Are. User + recovery
+             is the exit path if the agent disappears.</p>
+        </article>
+      </div>
+
+      <!-- Signing demo (first-party JS, no network, no real keys) -->
+      <div class="demo" id="signing-demo">
+        <div class="demo-copy">
+          <h3>Try the signing rule</h3>
+          <p class="note">Demo only — no real keys, nothing is signed.
+             Pick who signs:</p>
+          <div class="toggle-row" role="group" aria-label="Choose signers">
+            <button class="toggle" type="button" data-signer="you" aria-pressed="false">🔑 You</button>
+            <button class="toggle" type="button" data-signer="agent" aria-pressed="false">🤖 Agent</button>
+            <button class="toggle" type="button" data-signer="recovery" aria-pressed="false">🧰 Recovery</button>
+          </div>
+        </div>
+        <p class="demo-result" id="signing-result" role="status" aria-live="polite">
+          0 of 2 signatures — nothing can move yet.</p>
+      </div>
+
+      <p class="rule"><strong>Normal:</strong> user + agent co-sign.
+        <strong>Exit:</strong> user + recovery.
+        <strong>Agent alone:</strong> impossible. Prompt injection against
+        the agent cannot produce a valid spend without the user's key.</p>
+
+      <h3 class="subhead">A spend, step by step</h3>
+      <ol class="flow">
+        <li><strong>Agent builds</strong> an unsigned PSBT with inputs, outputs, and fee estimate.</li>
+        <li><strong>Policy checks</strong> cap, allowlist, and expiry. A refusal is final.</li>
+        <li><strong>Human approves</strong> a plain-language summary: amount, recipient, fee.</li>
+        <li><strong>Both sign</strong> — agent co-signs, user signs in the signer app.</li>
+        <li><strong>Broadcast</strong> via a public Esplora API; agent watches for confirmation.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="policy">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Policy decides, not prompts</h2>
+        <p class="lede">The agent's co-signer checks every spend against limits
+          you set. Outside them, it simply withholds its signature —
+          no argument, no override.</p>
+      </div>
+      <div class="split">
+        <ul class="policy-list">
+          <li><strong>Spend cap</strong><span>Maximum per spend (and per period). Over the cap: refused.</span></li>
+          <li><strong>Recipient allowlist</strong><span>Only destinations you approved in advance.</span></li>
+          <li><strong>Expiry</strong><span>Co-signing permission lapses unless you renew it.</span></li>
+          <li><strong>Approval mode</strong><span>You review a plain-language summary before signing.</span></li>
+        </ul>
+
+        <!-- Policy simulator (first-party JS, illustrative limits) -->
+        <form class="simulator" id="policy-sim">
+          <h3>Policy simulator</h3>
+          <p class="note">Illustrative limits: cap 0.010 BTC, allowlisted
+             recipients only, permission not expired.</p>
+          <label for="sim-amount">Amount (BTC)</label>
+          <input id="sim-amount" type="number" min="0" step="0.001" value="0.004">
+          <label for="sim-recipient">Recipient</label>
+          <select id="sim-recipient">
+            <option value="allowed">Allowlisted recipient</option>
+            <option value="unknown">Unknown recipient</option>
+          </select>
+          <label class="check" for="sim-expired">
+            <input id="sim-expired" type="checkbox"> Co-signing permission has expired
+          </label>
+          <p class="demo-result" id="sim-result" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="signer">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The signer app</h2>
+        <p class="lede">Our own user signer, served as static files from this
+          site under <a href="app/">/app/</a>. No backend, no account,
+          no third-party runtime code — a compromised CDN must never
+          reach your key.</p>
+      </div>
+      <div class="app-layout">
+        <div class="grid grid-2x2">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🌱</div>
+            <h3>On-device seed</h3>
+            <p>Generated and stored encrypted on your phone.
+               It never leaves the device.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">👀</div>
+            <h3>You verify what you sign</h3>
+            <p>The signer independently decodes every PSBT and shows
+               amount, recipient, fee, and change in plain language.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🚫</div>
+            <h3>No third parties</h3>
+            <p>No CDN scripts, fonts, analytics, or trackers anywhere
+               on this site. First-party code only.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧪</div>
+            <h3>Testnet first</h3>
+            <p>The signer ships testnet-only. Mainnet is a separate,
+               explicit decision with its own review.</p>
+          </article>
+        </div>
+
+        <!-- Signer phone preview (demo only) -->
+        <div class="phone" aria-label="Signer app preview, demo only">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <p class="phone-title">🐈‍⬛ Signer <span class="pill">Preview</span></p>
+          <p class="note">Testnet demo — nothing here signs anything.</p>
+          <div class="phone-card">
+            <p><strong>Co-sign request</strong></p>
+            <p class="note">Amount, recipient, and fee would be shown
+               here in plain language before you approve.</p>
+            <p class="demo-result" id="phone-status" role="status" aria-live="polite">Waiting for your review…</p>
+            <div class="phone-actions">
+              <button class="btn primary" type="button" id="phone-approve">Approve (demo)</button>
+              <button class="btn" type="button" id="phone-reject">Reject</button>
+            </div>
+          </div>
+          <p><a class="btn" href="app/">Open the signer shell →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Status &amp; roadmap</h2>
+        <p class="lede">Honest status, updated as we build in public.
+          Testnet-first, and mainnet only after explicit approval.</p>
+      </div>
+      <ul class="roadmap">
+        <li><span class="state done">✓ Done</span>
+          <p><strong>Design + build documentation</strong> — 2-of-3 design, policy engine,
+             PSBT flow, signer spec, prior-art research, MCP/SDK/CLI/API surface.</p></li>
+        <li><span class="state done">✓ Done</span>
+          <p><strong>MVP core</strong> — descriptor wallet, policy engine, PSBT build/sign/finalize,
+             CLI. 16 offline tests passing, derivation cross-checked against BDK.</p></li>
+        <li><span class="state now">● Now</span>
+          <p><strong>This website + signer app shell</strong> — the signer will live at
+             <a href="app/">/app/</a> as a static PWA with no backend.</p></li>
+        <li><span class="state next">○ Next</span>
+          <p><strong>Signer MVP</strong> — create seed, export xpub, verify descriptor,
+             sign PSBTs, refuse tampered ones.</p></li>
+        <li><span class="state next">○ Next</span>
+          <p><strong>Testnet ceremony</strong> — three keys, cross-verified address,
+             faucet funding, co-signed spend, policy-denial demo, recovery drill.</p></li>
+        <li><span class="state next">○ Later</span>
+          <p><strong>Hardening + extras</strong> — Taproot/MuSig2, timelocked recovery,
+             MCP server, Lightning + x402/lnbtc. Mainnet only after explicit approval.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="site-plan">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>One site, two jobs</h2>
+        <p class="lede">This domain is both the project's public home and,
+          later, where the signer itself is served from.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>🏠 Landing page — <code>/</code></h3>
+          <p>What we're building, why, current status, and links.
+             You're reading it. Static files, system fonts,
+             first-party JS only.</p>
+        </article>
+        <article class="card">
+          <h3>✍️ Signer app — <a href="app/"><code>/app/</code></a></h3>
+          <p>The user-key signer as a static PWA: no backend, no account,
+             seed on-device. A preview shell today; real key handling
+             arrives with the signer MVP and its tests.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="invite">
+        <div>
+          <h2>Building with Muse 🦞</h2>
+          <p>This project is built hands-on with Muse (are.muse).
+             Want to try Muse yourself? Use my invite code:</p>
+        </div>
+        <div class="invite-code-box">
+          <p><code id="invite-code">1YUHAX</code></p>
+          <button class="btn" id="copy-invite" type="button">Copy invite code</button>
+          <p class="note" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>🐈‍⬛🦞 0xarema — agent wallet for native Bitcoin</span>
+    <span class="spacer"></span>
+    <a href="https://github.com/0xarema/btc-agent-wallet">GitHub</a>
+    <a href="https://x.com/0xarema">X</a>
+    <a href="app/">Signer app</a>
+  </div>
+  <div class="wrap" style="margin-top:12px">
+    <span>Open source (MIT). Testnet-first, unaudited, in development — not for real funds yet.
+      Non-custodial: no company holds keys or can freeze funds. Not financial advice.</span>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
