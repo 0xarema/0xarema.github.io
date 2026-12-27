@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signer App (Preview) — 0xarema BTC Agent Wallet</title>
+<meta name="description" content="Preview shell of the 0xarema user signer for the native Bitcoin agent wallet. Not yet functional. Testnet only.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/feathered-lion.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <img src="../assets/feathered-lion.png" alt="Feathered lion avatar">
+    <a class="brand" href="../">0xarema</a>
+    <span class="spacer"></span>
+    <a href="../">Home</a>
+    <a href="https://github.com/0xarema/btc-agent-wallet">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 style="margin:36px 0 6px">User signer 🐈‍⬛</h1>
+    <p class="lede" style="color:var(--muted);max-width:760px">
+      This will be the app that holds your user key for the 2-of-3
+      Bitcoin agent wallet: seed on your device, encrypted at rest,
+      no backend, no account, works offline for signing.</p>
+
+    <div class="banner" role="alert">
+      ⚠️ Preview shell — not yet functional. Nothing here creates keys,
+      stores seeds, or signs anything. Testnet only when it ships.
+      Do not enter a real seed phrase anywhere on this page.
+    </div>
+
+    <div class="app-grid">
+      <article class="app-card">
+        <h3>1. Create / import seed</h3>
+        <p>Generate a 24-word mnemonic on-device or import an existing
+           one. Stored only passphrase-encrypted; the passphrase is
+           never stored and the seed never leaves this device.</p>
+        <button class="btn primary" type="button" disabled>Create new seed</button>
+        <button class="btn" type="button" disabled>Import seed</button>
+      </article>
+
+      <article class="app-card">
+        <h3>2. Export xpub</h3>
+        <p>Share only your BIP48 account public key (tpub on testnet)
+           with the agent to build the 2-of-3 descriptor. Watch-only,
+           safe to share.</p>
+        <label for="xpub-out">Account xpub</label>
+        <input id="xpub-out" type="text" placeholder="tpub… (appears after seed setup)" disabled>
+        <p style="margin-top:14px"><button class="btn" type="button" disabled>Copy xpub</button></p>
+      </article>
+
+      <article class="app-card">
+        <h3>3. Import descriptor</h3>
+        <p>Paste the 2-of-3 multisig descriptor, then verify the first
+           receive address matches what the agent derived. Mismatch
+           means stop.</p>
+        <label for="descriptor-in">Descriptor</label>
+        <textarea id="descriptor-in" rows="3" placeholder="wsh(sortedmulti(2,…))" disabled></textarea>
+        <p style="margin-top:14px"><button class="btn" type="button" disabled>Verify addresses</button></p>
+      </article>
+
+      <article class="app-card">
+        <h3>4. Sign PSBT</h3>
+        <p>Import a PSBT, review amount / recipient / fee / change in
+           plain language, and sign only on explicit confirmation.
+           Tampered PSBTs are refused at the summary step.</p>
+        <label for="psbt-in">PSBT (base64)</label>
+        <textarea id="psbt-in" rows="3" placeholder="cHNidP8…" disabled></textarea>
+        <p style="margin-top:14px">
+          <button class="btn" type="button" disabled>Review</button>
+          <button class="btn primary" type="button" disabled>Sign</button>
+        </p>
+      </article>
+    </div>
+
+    <section style="padding-top:0">
+      <h2>Security model</h2>
+      <div class="grid grid-3">
+        <article class="card"><h3>On-device only</h3>
+          <p>Seed and private keys never leave this device, never in
+             URLs, logs, or network requests. Network is used only
+             for balance reads.</p></article>
+        <article class="card"><h3>No third parties</h3>
+          <p>No CDN scripts, fonts, analytics, or trackers — anywhere
+             on this site. All code is first-party and pinned.</p></article>
+        <article class="card"><h3>You verify what you sign</h3>
+          <p>The signer independently decodes every PSBT. It is your
+             last line of defence against a compromised agent.</p></article>
+      </div>
+      <p class="note" style="margin-top:18px">
+        Spec: <a href="https://github.com/0xarema/btc-agent-wallet/blob/main/docs/build.md">docs/build.md §13</a>
+        in the project repo. This shell settles the URL and layout;
+        real key handling arrives with the signer MVP and its tests.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>🐈‍⬛🦞 0xarema signer — preview, testnet only</span>
+    <span class="spacer"></span>
+    <a href="../">Home</a>
+    <a href="https://github.com/0xarema/btc-agent-wallet">GitHub</a>
+    <a href="https://x.com/0xarema">X</a>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
